@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Une question pour toi… 💌</title>
+    <meta name="description" content="Une petite question… 💌" />
+
+    <meta property="og:title" content="Une question pour toi… 💌" />
+    <meta property="og:description" content="Veux-tu être ma Valentine ? 💕" />
+    <meta property="og:type" content="website" />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+
+    <main class="wrap">
+      <section class="card" aria-live="polite">
+        <div id="questionView">
+          <header class="header">
+            <div class="badge" aria-hidden="true">💌</div>
+            <h1 id="pageTitle" class="title title--pink">Une Question pour Toi...</h1>
+            <p class="subtitle">Veux-tu être ma Valentine ? <span aria-hidden="true">💕</span></p>
+          </header>
+
+          <div class="illustration" aria-hidden="true">
+            <div class="heart heart--1"></div>
+            <div class="heart heart--2"></div>
+            <div class="heart heart--3"></div>
+            <div class="heart heart--4"></div>
+          </div>
+
+          <div class="actions" id="actions">
+            <button class="btn btn--yes" id="yesBtn" type="button">
+              Oui <span aria-hidden="true">💖</span>
+            </button>
+            <button class="btn btn--no" id="noBtn" type="button">
+              Non <span aria-hidden="true">😢</span>
+            </button>
+          </div>
+
+          <p class="hint" id="hint" aria-hidden="true">
+            Astuce : clique sur “Non” si tu oses…
+          </p>
+        </div>
+
+        <div id="resultView" class="result" hidden>
+          <h2>Yesss ! <span aria-hidden="true">💘</span></h2>
+          <div class="resultMedia">
+            <img
+              id="yesGif"
+              src="/videoframe_9069.gif"
+              alt="Petit chat tout content"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <p>Je savais que tu dirais oui… ça me fait chaud au coeur.</p>
+          <div class="resultActions">
+            <button class="btn btn--yes" id="restartBtn" type="button">Recommencer</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Fait avec amour et faisons l'amour.</span>
+      </footer>
+    </main>
+
+    <div id="hackerView" class="hackerView" hidden>
+      <div class="hackerWrap" aria-live="polite">
+        <div class="hackerMiniTerm" aria-hidden="true">
+          <div class="hackerMiniLine">&gt; Coordonnées : 45.7129° N, 4.6949° E</div>
+          <div class="hackerMiniLine">&gt; Accès aux systèmes… <span class="ok">GRANTED</span></div>
+          <div class="hackerMiniLine">&gt; Chargement de la carte satellite…</div>
+          <div class="hackerMiniCursor"></div>
+        </div>
+
+        <div class="hackerMap">
+          <div class="hackerPin" aria-hidden="true"></div>
+          <div class="hackerInfoCard">
+            <div class="hackerInfoLine">
+              <span class="wifi" aria-hidden="true">📶</span>
+              <span class="label red">Signal:</span>
+              <span class="value red">LOCKED</span>
+            </div>
+            <div class="hackerInfoLine">
+              <span class="shield" aria-hidden="true">🛡️</span>
+              <span class="label green">Système infiltré</span>
+            </div>
+            <div class="hackerInfoLine">
+              <span class="pin" aria-hidden="true">📍</span>
+              <span class="addr">75 Impasse de Brignoles 42410 Saint Michel sur Rhône</span>
+            </div>
+            <div class="hackerInfoLine">
+              <span class="label dim">IP:</span>
+              <span class="value dim">192.168.1.42</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hackerBigTitle">ALORS, OUI OU NON ?</div>
+
+        <div class="hackerButtons">
+          <button class="hackerBtn hackerBtn--yes" id="hackerYesBtn" type="button">
+            ☠ OUI
+          </button>
+          <button class="hackerBtn hackerBtn--no" id="hackerNoBtn" type="button">
+            NON (DANGER)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tvView" class="tvView" hidden>
+      <canvas id="tvNoiseCanvas" class="tvNoiseCanvas" aria-hidden="true"></canvas>
+      <div class="tvHint">(Clique / touche pour redémarrer)</div>
+    </div>
+
+    <div id="finalView" class="finalView" hidden>
+      <div class="finalContent" aria-live="polite">
+        <div class="finalText">
+          Je rigole, je t'aime. Bisous. <span aria-hidden="true">💋</span>
+        </div>
+        <div class="finalHeart" aria-hidden="true">💗</div>
+      </div>
+    </div>
+
+    <div id="destroyView" class="destroyView" hidden>
+      <div class="destroyWrap" role="dialog" aria-label="Alerte autodestruction">
+        <div class="destroyTop">
+          <span class="hazard" aria-hidden="true">☢</span>
+          <span class="destroyTitle">AUTO‑DESTRUCTION DU TÉLÉPHONE</span>
+          <span class="hazard" aria-hidden="true">☢</span>
+        </div>
+        <div id="destroyCount" class="destroyCount">5</div>
+        <div class="destroySub">Préparation de la destruction…</div>
+      </div>
+    </div>
+
+    <div id="terminalOverlay" class="terminalOverlay" hidden>
+      <div class="terminalWindow" role="dialog" aria-label="Terminal">
+        <div class="terminalTopbar" aria-hidden="true">
+          <div class="traffic">
+            <span class="dot dot--red"></span>
+            <span class="dot dot--yellow"></span>
+            <span class="dot dot--green"></span>
+          </div>
+          <div class="terminalTitle">Terminal</div>
+          <div class="terminalSpacer"></div>
+        </div>
+        <div class="terminalBody">
+          <pre id="terminalText" class="terminalText"></pre>
+          <span class="terminalCursor" aria-hidden="true"></span>
+          <input
+            id="terminalInput"
+            class="terminalInput"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            aria-label="Entrée terminal"
+          />
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
