@@ -122,10 +122,9 @@ function setupNoTitleSequence({
   hintEl,
   terminalOverlayEl,
   terminalTextEl,
-  terminalInputEl,
   mainEl,
   yesBtn,
-  onTerminalChoice,
+  onTerminalDone,
 }) {
   const messages = [
     "tes sur ?",
@@ -160,8 +159,8 @@ function setupNoTitleSequence({
     if (terminalOverlayEl) terminalOverlayEl.hidden = false;
     if (mainEl) mainEl.setAttribute("aria-hidden", "true");
 
-    const choice = await runFakeTerminal({ terminalTextEl, terminalInputEl });
-    if (onTerminalChoice) onTerminalChoice(choice);
+    await runFakeTerminal({ terminalTextEl });
+    if (onTerminalDone) onTerminalDone();
   }
 
   noBtn.addEventListener("click", async (e) => {
@@ -188,8 +187,8 @@ function setupNoTitleSequence({
   });
 }
 
-async function runFakeTerminal({ terminalTextEl, terminalInputEl }) {
-  if (!terminalTextEl) return "N";
+async function runFakeTerminal({ terminalTextEl }) {
+  if (!terminalTextEl) return;
 
   const prompt = "macbookair@love ~ % ";
   const lines = [
@@ -239,90 +238,7 @@ async function runFakeTerminal({ terminalTextEl, terminalInputEl }) {
     if (line.includes("Applying patch")) await sleep(250);
     if (line.includes("ACCESS GRANTED")) await sleep(450);
   }
-
-  const choice = await askTerminalYesNo({
-    terminalTextEl,
-    terminalInputEl,
-    promptPrefix: prompt,
-  });
-
-  return choice;
-}
-
-async function askTerminalYesNo({
-  terminalTextEl,
-  terminalInputEl,
-  promptPrefix,
-}) {
-  const q = "Toujours pas ? (O/N) ";
-  await typeLine(terminalTextEl, `${promptPrefix}${q}`, { minDelay: 8, maxDelay: 22 });
-
-  // Force le focus (important sur mobile)
-  if (terminalInputEl) {
-    terminalInputEl.value = "";
-    terminalInputEl.focus({ preventScroll: true });
-  }
-
-  return await new Promise((resolve) => {
-    let buffer = "";
-    let done = false;
-
-    const cleanup = () => {
-      done = true;
-      window.removeEventListener("keydown", onKeyDown, true);
-      terminalInputEl?.removeEventListener("keydown", onKeyDown, true);
-      terminalInputEl?.blur();
-    };
-
-    const accept = async (c) => {
-      if (done) return;
-      cleanup();
-      await sleep(120);
-      terminalTextEl.textContent += "\n";
-      resolve(c);
-    };
-
-    const onKeyDown = (e) => {
-      if (done) return;
-
-      const key = e.key;
-      const k = (key || "").toUpperCase();
-
-      // Autorise backspace pour effacer la lettre
-      if (key === "Backspace") {
-        e.preventDefault();
-        if (buffer.length > 0) {
-          buffer = "";
-          terminalTextEl.textContent = terminalTextEl.textContent.slice(0, -1);
-        }
-        return;
-      }
-
-      if (key === "Enter") {
-        e.preventDefault();
-        if (buffer === "O" || buffer === "N") accept(buffer);
-        return;
-      }
-
-      if (k === "O" || k === "N") {
-        e.preventDefault();
-        if (buffer.length === 0) {
-          buffer = k;
-          terminalTextEl.textContent += k;
-          // Auto-valide sans Enter (plus simple)
-          accept(k);
-        }
-        return;
-      }
-
-      // Ignore le reste
-      e.preventDefault();
-    };
-
-    // Capture sur input (mobile) + window (desktop)
-    terminalInputEl?.addEventListener("keydown", onKeyDown, true);
-    window.addEventListener("keydown", onKeyDown, true);
-  });
+  await sleep(450);
 }
 
 async function typeLine(el, text, { minDelay, maxDelay }) {
@@ -438,7 +354,6 @@ function main() {
   const mainEl = document.querySelector("main.wrap");
   const terminalOverlayEl = document.getElementById("terminalOverlay");
   const terminalTextEl = document.getElementById("terminalText");
-  const terminalInputEl = document.getElementById("terminalInput");
   const hackerViewEl = document.getElementById("hackerView");
   const hackerYesBtn = document.getElementById("hackerYesBtn");
   const hackerNoBtn = document.getElementById("hackerNoBtn");
@@ -546,21 +461,15 @@ function main() {
     showTv();
   };
 
-  const onTerminalChoice = (choice) => {
-    if (choice === "O") showYesSuccess();
-    else showHacker();
-  };
-
   setupNoTitleSequence({
     noBtn,
     titleEl,
     hintEl,
     terminalOverlayEl,
     terminalTextEl,
-    terminalInputEl,
     mainEl,
     yesBtn,
-    onTerminalChoice,
+    onTerminalDone: showHacker,
   });
 
   yesBtn.addEventListener("click", showYesSuccess);
